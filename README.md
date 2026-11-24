@@ -98,6 +98,23 @@ cd site
 python -m http.server 8000        (then open http://localhost:8000)
 ```
 
+## Update now button
+
+GitHub runs the 15-minute schedule only when it has spare capacity, so it can drop to a few runs a day.
+The site's **Update now** button (top right) starts an update straight away and shows its progress; the
+page loads the new data by itself when it is done (about 3–5 minutes).
+
+Set-up, once:
+1. Make a GitHub key: GitHub → your photo → Settings → Developer settings → Personal access tokens →
+   Fine-grained tokens → Generate new token. Repository access: *Only select repositories* → this repository.
+   Repository permissions → **Actions: Read and write**. Copy it.
+2. In this repository: Settings → Secrets and variables → Actions → New repository secret, name `UPDATE_KEY`,
+   paste the key.
+
+Each update puts only a locked copy of the key on the site (`update-key.bin`), locked with the
+`BACKUP_PASSWORD` secret. The button asks for that password (the same as for Download backup) once per browser
+session. Without the `UPDATE_KEY` secret the button asks for the key itself instead.
+
 ## Backup
 
 Every update makes a full backup zip and locks it with your **backup password** (AES-256). It holds:

@@ -800,6 +800,7 @@ def main():
     numbers = number_rows(res, cfg, forms, day_of, country_of, len(countries), enum_of)
     out = {
         "title": cfg.get("title", "Remittance Survey"),
+        "repo": os.environ.get("GITHUB_REPOSITORY", cfg.get("github_repo", "")),   # for the site's Update now button
         "updated": now.strftime("%Y-%m-%d %H:%M"),
         "forms": src_meta,
         "countries": [[str(c), lab] for c, lab in countries],

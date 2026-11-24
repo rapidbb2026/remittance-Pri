@@ -212,6 +212,11 @@ td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:now
 .outl button.x{background:rgba(255,138,122,.3);color:#FFD9D2}
 #case{width:min(860px,calc(100vw - 24px));max-height:88vh;padding:0;border:1px solid var(--line2);border-radius:16px;background:var(--bg2);color:var(--ink);overflow:hidden}
 #case[open],#clist[open]{display:flex;flex-direction:column}
+#up{width:min(520px,calc(100vw - 24px));padding:0;border:1px solid var(--line2);border-radius:16px;background:var(--bg2);color:var(--ink)}
+#up::backdrop{background:rgba(2,10,7,.72);backdrop-filter:blur(3px)}
+#up-pw,#up-key{width:100%;box-sizing:border-box;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
+#up-pw:focus,#up-key:focus{border-color:var(--gold);outline:none}
+#up-msg.bad{color:var(--bad)} #up-msg.ok{color:var(--ok)}
 #bk{width:min(520px,calc(100vw - 24px));padding:0;border:1px solid var(--line2);border-radius:16px;background:var(--bg2);color:var(--ink)}
 #bk::backdrop{background:rgba(2,10,7,.72);backdrop-filter:blur(3px)}
 .bkbody{padding:16px 18px 20px;display:flex;flex-direction:column;gap:10px}
@@ -286,6 +291,7 @@ footer{color:var(--faint);font-size:.8rem}
     <div class="tools">
       <div class="stamp">Checked <b id="checked">–</b><br>New data <b id="updated">–</b></div>
       <div class="seg" role="group" aria-label="Chart style"><button type="button" id="b3d" aria-pressed="true">3D</button><button type="button" id="b2d" aria-pressed="false">2D</button></div>
+      <button class="out" id="up-open" type="button">Update now</button>
       <button class="out" id="bk-open" type="button">Download backup</button>
       <button class="out" id="logout" type="button">Sign out</button>
     </div>
@@ -495,6 +501,21 @@ footer{color:var(--faint);font-size:.8rem}
   </section>
 
   <footer id="foot"></footer>
+  <dialog id="up" aria-labelledby="up-title"><div class="casehd"><h2 id="up-title" style="margin:0">Update now</h2><button type="button" class="out" id="up-x">Close</button></div>
+    <div class="bkbody">
+      <p id="up-state" class="muted"></p>
+      <div id="up-pwbox" hidden>
+        <label for="up-pw" class="lab">Password (the same as for Download backup)</label>
+        <input id="up-pw" type="password" autocomplete="off">
+      </div>
+      <div id="up-keybox" hidden>
+        <label for="up-key" class="lab">GitHub key</label>
+        <input id="up-key" type="password" autocomplete="off" placeholder="github_pat_…">
+        <p class="muted" style="font-size:.84rem;margin-top:6px">Paste it once. It is kept only in this browser on this computer, never on the site.</p>
+      </div>
+      <div class="bkrow"><button type="button" class="save" id="up-go">Update now</button><button type="button" class="out" id="up-forget" hidden>Forget key on this computer</button></div>
+      <p id="up-msg" role="status"></p>
+    </div></dialog>
   <dialog id="bk" aria-labelledby="bk-title"><div class="casehd"><h2 id="bk-title" style="margin:0">Download backup</h2><button type="button" class="out" id="bk-x">Close</button></div>
     <div class="bkbody">
       <p id="bk-info" class="muted"></p>
@@ -1276,6 +1297,58 @@ window.startDashboard=function(){
   $('clist-body').addEventListener('keydown',function(e){ var tr=e.target.closest('tr.cr'); if(tr&&e.key==='Enter') showCase(tr.getAttribute('data-id')); });
   $('clist-x').addEventListener('click',function(){ var dg=$('clist'); if(dg.close) dg.close(); else dg.removeAttribute('open'); });
   $('clist').addEventListener('click',function(e){ if(e.target===this&&this.close) this.close(); });
+  /* Update now: starts the GitHub workflow with a key kept only in this browser */
+  var UP={timer:null,since:0};
+  var LOCKED=null;   // the key, locked with the backup password (update-key.bin), if the site has one
+  function upKey(){ var k=''; try{ k=localStorage.getItem('rs-gh-key')||sessionStorage.getItem('rs-gh-key-s')||''; }catch(e){} return k; }
+  function upLocked(){ return LOCKED!==null?Promise.resolve(LOCKED):fetch('update-key.bin',{cache:'no-store'}).then(function(r){ return r.ok?r.arrayBuffer():false; }).catch(function(){ return false; }).then(function(b){ LOCKED=b; return b; }); }
+  function upRepo(){ return (DATA&&DATA.repo)||''; }
+  function upMsg(t,c){ var m=$('up-msg'); m.textContent=t; m.className=c||''; }
+  function gh(path,opt){ opt=opt||{}; opt.headers={'Accept':'application/vnd.github+json','Authorization':'Bearer '+upKey(),'X-GitHub-Api-Version':'2022-11-28'};
+    return fetch('https://api.github.com/repos/'+upRepo()+path,opt).then(function(r){
+      if(r.status===401) throw new Error('GitHub did not accept the key. Paste it again.');
+      if(r.status===403) throw new Error('The key is missing the permission Actions: Read and write.');
+      if(r.status===404) throw new Error('GitHub could not find the workflow. Check that the key covers this repository.');
+      if(!r.ok) throw new Error('GitHub answered '+r.status+'.');
+      return r.status===204?null:r.json(); }); }
+  function ago(iso){ var m=Math.round((Date.now()-Date.parse(iso))/60000); return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'; }
+  function upShowRun(r){ if(!r){ $('up-state').textContent='No runs yet.'; return; }
+    var st=r.status==='completed'?(r.conclusion==='success'?'finished':'failed'):(r.status==='queued'?'waiting to start':'running');
+    $('up-state').textContent='Last update: '+st+' · started '+ago(r.run_started_at||r.created_at)+(r.status==='completed'?' · took '+Math.max(1,Math.round((Date.parse(r.updated_at)-Date.parse(r.run_started_at||r.created_at))/60000))+' min':'');
+    return r; }
+  function upLatest(){ return gh('/actions/workflows/update.yml/runs?per_page=1').then(function(j){ return (j.workflow_runs||[])[0]; }); }
+  function upRefresh(){ var has=!!upKey(); $('up-pwbox').hidden=has||!LOCKED; $('up-keybox').hidden=has||!!LOCKED; $('up-forget').hidden=!has;
+    if(!upRepo()){ $('up-state').textContent='This button works on the live site after the next update.'; return; }
+    if(!has){ $('up-state').textContent=LOCKED?'Type the password to start an update.':'Paste your GitHub key to start updates from here.'; if(LOCKED) setTimeout(function(){ $('up-pw').focus(); },50); return; }
+    upLatest().then(upShowRun).catch(function(e){ upMsg(e.message,'bad'); }); }
+  function upPoll(){ clearTimeout(UP.timer);
+    upLatest().then(function(r){ upShowRun(r);
+      if(!r||Date.parse(r.created_at)<UP.since-60000){ UP.timer=setTimeout(upPoll,6000); return; }
+      if(r.status!=='completed'){ upMsg('Running… usually 3–5 minutes. You can close this window.'); UP.timer=setTimeout(upPoll,10000); return; }
+      if(r.conclusion==='success'){ upMsg('Done. Loading the new data…','ok'); setTimeout(function(){ load(); upMsg('Done. The page now shows the new data.','ok'); },20000); }
+      else upMsg('The update failed. Open Actions on GitHub to see why.','bad');
+    }).catch(function(e){ upMsg(e.message,'bad'); }); }
+  $('up-open').addEventListener('click',function(){ upMsg(''); var dg=$('up'); if(dg.showModal) dg.showModal(); else dg.setAttribute('open',''); $('up-state').textContent='Checking…'; upLocked().then(upRefresh); });
+  $('up-x').addEventListener('click',function(){ var dg=$('up'); if(dg.close) dg.close(); else dg.removeAttribute('open'); });
+  $('up-forget').addEventListener('click',function(){ try{ localStorage.removeItem('rs-gh-key'); sessionStorage.removeItem('rs-gh-key-s'); }catch(e){} clearTimeout(UP.timer); upMsg(''); upRefresh(); });
+  $('up-key').addEventListener('keydown',function(e){ if(e.key==='Enter') $('up-go').click(); });
+  $('up-pw').addEventListener('keydown',function(e){ if(e.key==='Enter') $('up-go').click(); });
+  $('up-go').addEventListener('click',async function(){
+    if(!upRepo()){ upMsg('This button works on the live site after the next update.','bad'); return; }
+    if(!upKey()&&LOCKED){ var pw=$('up-pw').value; if(!pw){ upMsg('Type the password first.','bad'); $('up-pw').focus(); return; }
+      if(!(window.crypto&&crypto.subtle)){ upMsg('This browser cannot unlock the key here. Open the site over https.','bad'); return; }
+      upMsg('Unlocking…');
+      try{ var plain=await bkUnlock(LOCKED,pw); try{ sessionStorage.setItem('rs-gh-key-s',new TextDecoder().decode(plain)); }catch(e){} $('up-pw').value=''; }
+      catch(e){ upMsg(e.message||'Wrong password.','bad'); return; } }
+    var k=$('up-key').value.trim(); if(k){ try{ localStorage.setItem('rs-gh-key',k); }catch(e){ upMsg('This browser cannot keep the key.','bad'); return; } $('up-key').value=''; }
+    if(!upKey()){ upMsg('Paste your GitHub key first.','bad'); $('up-keybox').hidden=false; $('up-key').focus(); return; }
+    $('up-go').disabled=true; upMsg('Starting…'); UP.since=Date.now();
+    gh('/actions/workflows/update.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})})
+      .then(function(){ upRefresh(); upMsg('Started. Usually 3–5 minutes. You can close this window.'); UP.timer=setTimeout(upPoll,5000); })
+      .catch(function(e){ upMsg(e.message,'bad'); upRefresh(); })
+      .finally(function(){ $('up-go').disabled=false; });
+  });
+
   /* backup: the zip is locked with the BACKUP_PASSWORD secret and unlocked here, in the browser */
   var BK=null;
   function bkMsg(t,c){ var m=$('bk-msg'); m.textContent=t; m.className=c||''; }
