@@ -401,7 +401,7 @@ footer{color:var(--faint);font-size:.8rem}
       <div class="tbl"><table id="t-inc-c"><thead><tr><th>Country</th><th class="num">Gave income</th><th class="num">Average income</th><th class="num">Median income</th></tr></thead><tbody></tbody></table></div>
     </section>
     <section class="card">
-      <h2 id="h-inc-j">Income by profession</h2>
+      <h2 id="h-inc-j">Monthly income by profession</h2>
       <div class="chart" id="c-inc-j" style="height:300px"></div>
       <div class="tbl"><table id="t-inc-j"><thead><tr><th>Profession</th><th class="num">Gave income</th><th class="num">Average income</th><th class="num">Median income</th></tr></thead><tbody></tbody></table></div>
     </section>
@@ -990,11 +990,11 @@ window.startDashboard=function(){
     var inc=by('B9').map(function(a,i){ return {name:C[i][1],s:stat(a)}; });
     moneyBars('c-inc-c',inc.map(function(x){return [x.name,x.s.avg,x.s.med];}),NON);
     $('t-inc-c').tBodies[0].innerHTML=inc.map(function(x,i){ return '<tr'+onRow(i)+'><td><span class="flag '+((FL[x.name]||{}).css||'')+'" style="vertical-align:-3px;margin-right:8px"></span>'+esc(x.name)+'</td><td class="num">'+x.s.n+'</td><td class="num">'+money(x.s.avg)+'</td><td class="num">'+money(x.s.med)+'</td></tr>'; }).join('');
-    /* income by profession (follows the country filter) */
+    /* Monthly income by profession (follows the country filter) */
     var jobs=DATA.jobs.map(function(){return [];});
     DATA.income_by_job.forEach(function(r){ if(sel>=0&&r[2]!==sel) return; if(ei!==-1&&r[4]!==ei) return; if(gi>=0&&r[5]!==gi) return; jobs[r[3]].push(toShow(r[0],r[1])); });
     var jr=DATA.jobs.map(function(l,i){ return {name:l.replace(/\s*\(.*$/,''),s:stat(jobs[i])}; }).filter(function(x){return x.s.n;}).sort(function(a,b){ return (b.s.avg===null?-1:b.s.avg)-(a.s.avg===null?-1:a.s.avg); });
-    $('h-inc-j').textContent='Income by profession'+(sel>=0?' · '+C[sel][1]:'');
+    $('h-inc-j').textContent='Monthly income by profession'+(sel>=0?' · '+C[sel][1]:'');
     moneyBars('c-inc-j',jr.map(function(x){return [x.name,x.s.avg,x.s.med];}),BEN);
     $('t-inc-j').tBodies[0].innerHTML=jr.map(function(x){ return '<tr><td>'+esc(x.name)+'</td><td class="num">'+x.s.n+'</td><td class="num">'+money(x.s.avg)+'</td><td class="num">'+money(x.s.med)+'</td></tr>'; }).join('')||'<tr><td colspan="4" class="empty">No answers yet.</td></tr>';
     /* hundi */
