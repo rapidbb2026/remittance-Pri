@@ -333,7 +333,7 @@ def text_top(values, aliases, limit=15):
     return rows[:limit]
 
 
-CUR = ["GBP", "MYR", "USD", "AED", "SAR", "BDT", "QAR", "BHD"]
+CUR = ["GBP", "MYR", "USD", "AED", "SAR", "BDT", "QAR", "OMR"]
 CUR_IDX = {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, "BDT": 5, 6: 6, 7: 7}
 
 

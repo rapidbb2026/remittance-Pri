@@ -30,7 +30,7 @@
     "AED": 3.6725,
     "SAR": 3.75,
     "QAR": 3.64,
-    "BHD": 0.376
+    "OMR": 0.3845
   },
   "recodes": {
     "D12_STATUS": {
@@ -327,14 +327,14 @@
       "country": 101
     }
   ],
-  "extra_countries_note": "Used only if the dictionary does not list these codes yet. If your CSPro dictionary gives Qatar or Bahrain different codes, the dictionary wins and these are ignored for those names.",
+  "extra_countries_note": "Used only if the dictionary does not list these codes yet. If your CSPro dictionary gives Qatar or Oman different codes, the dictionary wins and these are ignored for those names.",
   "extra_countries": {
     "106": "Qatar",
-    "107": "Bahrain"
+    "107": "Oman"
   },
   "extra_currencies": {
     "6": "Qatari Riyal (QAR)",
-    "7": "Bahraini Dinar (BHD)"
+    "7": "Omani Rial (OMR)"
   },
   "max_drop_share": 0.05,
   "backup": {

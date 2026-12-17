@@ -105,6 +105,8 @@ header .sub{margin:2px 0 0;color:var(--muted);font-size:.9rem}
 .f-gb{background:linear-gradient(#C8102E,#C8102E) center/100% 20% no-repeat,linear-gradient(#C8102E,#C8102E) center/12% 100% no-repeat,linear-gradient(#fff,#fff) center/100% 38% no-repeat,linear-gradient(#fff,#fff) center/24% 100% no-repeat,#012169}
 .f-us{background:linear-gradient(#3C3B6E,#3C3B6E) top left/42% 54% no-repeat,repeating-linear-gradient(#B22234 0 7.7%,#fff 7.7% 15.4%)}
 .f-qa{background:linear-gradient(90deg,#fff 0 32%,#8A1538 32%)}
+.f-om{background:linear-gradient(90deg,#DB161B 0 28%,transparent 28%),linear-gradient(180deg,#fff 0 34%,#DB161B 34% 66%,#008000 66%)}
+.st .note b.strong{color:var(--ink);font-weight:800;font-size:.9rem}
 .f-bh{background:linear-gradient(90deg,#fff 0 28%,#CE1126 28%)}
 #t-glance tr.gl{cursor:pointer}
 #t-glance tr.gl:hover td{background:rgba(255,255,255,.03)}
@@ -361,7 +363,7 @@ footer{color:var(--faint);font-size:.8rem}
   <section class="card">
     <h2>Remittances at a glance</h2>
     <div class="stiles" id="money"></div>
-    <div class="tbl" style="margin-top:14px"><table id="t-glance"><thead><tr><th>Country</th><th class="num">Respondents asked</th><th class="num">Sent money in 12 months (%)</th><th class="num">Used a formal channel (%)</th><th class="num">Used hundi (%)</th><th class="num">Used only hundi (number)</th><th class="num">Sent cash by hand (%)</th><th class="num">Aware of 2.5% incentive (%)</th></tr></thead><tbody></tbody></table></div>
+    <div class="tbl" style="margin-top:14px"><table id="t-glance"><thead><tr><th>Country</th><th class="num">Respondents asked</th><th class="num">Sent money in 12 months (%)</th><th class="num">Used a formal channel (%)</th><th class="num">Used hundi (%)</th><th class="num">Used only hundi % (number)</th><th class="num">Sent cash by hand (%)</th><th class="num">Aware of 2.5% incentive (%)</th></tr></thead><tbody></tbody></table></div>
   </section>
 
   <section class="card" id="fx">
@@ -383,7 +385,7 @@ footer{color:var(--faint);font-size:.8rem}
     <h3 class="sub2" style="margin-top:14px">Amount sent</h3>
     <div class="tbl"><table id="t-last"><thead><tr><th>Country</th><th class="num">Answers</th><th class="num" id="th-last-a">Average sent</th><th class="num" id="th-last-m">Median sent</th><th class="num">Fee as % of amount sent</th></tr></thead><tbody></tbody></table></div>
     <h3 class="sub2" style="margin-top:18px">Sent compared with received · only respondents who gave both amounts</h3>
-    <div class="tbl"><table id="t-last2"><thead><tr><th>Country</th><th class="num">Respondents</th><th class="num" id="th-last-s2">Average sent</th><th class="num" id="th-last-r">Average received</th><th class="num">Difference</th><th class="num">Rate they got</th><th class="num">Rate used on this page</th></tr></thead><tbody></tbody></table></div>
+    <div class="tbl"><table id="t-last2"><thead><tr><th>Country</th><th class="num">Respondents</th><th class="num" id="th-last-s2">Average sent</th><th class="num" id="th-last-r">Average received</th><th class="num" id="th-last-ms">Median sent</th><th class="num" id="th-last-mr">Median received</th><th class="num">Difference</th><th class="num">Rate they got</th><th class="num">Rate used on this page</th></tr></thead><tbody></tbody></table></div>
   </section>
 
   <section class="card">
@@ -633,12 +635,13 @@ window.startDashboard=function(){
     'United Kingdom':{css:'f-gb',c:'#2B5CE6',g:grad(0,0,1,0,[[0,'#012169'],[.3,'#012169'],[.3,'#FFFFFF'],[.42,'#FFFFFF'],[.42,'#C8102E'],[.58,'#C8102E'],[.58,'#FFFFFF'],[.7,'#FFFFFF'],[.7,'#012169'],[1,'#012169']])},
     'United States':{css:'f-us',c:'#D8344A',g:grad(0,0,0,1,[[0,'#3C3B6E'],[.3,'#3C3B6E'],[.3,'#B22234'],[.44,'#B22234'],[.44,'#FFFFFF'],[.58,'#FFFFFF'],[.58,'#B22234'],[.72,'#B22234'],[.72,'#FFFFFF'],[.86,'#FFFFFF'],[.86,'#B22234'],[1,'#B22234']])},
     'Qatar':{css:'f-qa',c:'#9B1D45',g:grad(0,0,1,0,[[0,'#FFFFFF'],[.34,'#FFFFFF'],[.34,'#8A1538'],[1,'#8A1538']])},
+    'Oman':{css:'f-om',c:'#DB161B',g:grad(0,0,1,0,[[0,'#DB161B'],[.28,'#DB161B'],[.28,'#FFFFFF'],[1,'#008000']])},
     'Bahrain':{css:'f-bh',c:'#E0283C',g:grad(0,0,1,0,[[0,'#FFFFFF'],[.3,'#FFFFFF'],[.3,'#CE1126'],[1,'#CE1126']])},
     'Bangladesh':{css:'f-bd',c:'#1DB37C',g:{type:'radial',x:.45,y:.5,r:.6,global:false,colorStops:[{offset:0,color:'#F42A41'},{offset:.4,color:'#F42A41'},{offset:.42,color:'#006A4E'},{offset:1,color:'#006A4E'}]}}
   };
   var BOUNDS={'United States':[[-126,50],[-66,24]]};
   /* where each flag is stretched over its country (top-left and bottom-right, longitude / latitude) */
-  var BOX={'Malaysia':[[99.6,7.4],[119.3,.85]],'Saudi Arabia':[[34.5,32.2],[55.7,16.3]],'United Arab Emirates':[[51.5,26.1],[56.4,22.6]],'United Kingdom':[[-8.2,58.7],[1.8,49.9]],'United States':[[-125,49.4],[-66.9,24.5]],'Bangladesh':[[88,26.65],[92.7,20.7]],'Qatar':[[50.7,26.2],[51.7,24.5]],'Bahrain':[[50.35,26.3],[50.7,25.78]]};
+  var BOX={'Malaysia':[[99.6,7.4],[119.3,.85]],'Saudi Arabia':[[34.5,32.2],[55.7,16.3]],'United Arab Emirates':[[51.5,26.1],[56.4,22.6]],'United Kingdom':[[-8.2,58.7],[1.8,49.9]],'United States':[[-125,49.4],[-66.9,24.5]],'Bangladesh':[[88,26.65],[92.7,20.7]],'Qatar':[[50.7,26.2],[51.7,24.5]],'Bahrain':[[50.35,26.3],[50.7,25.78]],'Oman':[[51.9,26.5],[59.9,16.6]]};
   var FLAGC={};
   function flagCanvas(n){
     if(FLAGC[n]) return FLAGC[n];
@@ -652,6 +655,7 @@ window.startDashboard=function(){
     else if(n==='United Arab Emirates'){ rect('#00843D',0,0,300,67); rect('#FFFFFF',0,67,300,67); rect('#111111',0,133,300,67); rect('#EF3340',0,0,78,200); }
     else if(n==='United Kingdom'){ rect('#012169',0,0,300,200); line('#FFFFFF',40,0,0,300,200); line('#FFFFFF',40,300,0,0,200); line('#C8102E',14,0,0,300,200); line('#C8102E',14,300,0,0,200); rect('#FFFFFF',117,0,66,200); rect('#FFFFFF',0,67,300,66); rect('#C8102E',130,0,40,200); rect('#C8102E',0,80,300,40); }
     else if(n==='United States'){ for(i=0;i<13;i++) rect(i%2?'#FFFFFF':'#B22234',0,i*200/13,300,200/13+1); rect('#3C3B6E',0,0,120,200*7/13); for(i=0;i<9;i++) for(j=0;j<(i%2?5:6);j++) star('#FFFFFF',(i%2?20:10)+j*20,11+i*11.3,4.4,5); }
+    else if(n==='Oman'){ rect('#DB161B',0,0,84,200); rect('#FFFFFF',84,0,216,67); rect('#DB161B',84,67,216,66); rect('#008000',84,133,216,67); }
     else if(n==='Qatar'||n==='Bahrain'){ var red=n==='Qatar'?'#8A1538':'#CE1126', pts=n==='Qatar'?9:5, w=n==='Qatar'?100:75, d=n==='Qatar'?24:30;
       rect(red,0,0,300,200); x.fillStyle='#FFFFFF'; x.beginPath(); x.moveTo(0,0); x.lineTo(w,0);
       for(i=0;i<pts;i++){ x.lineTo(w+d,(i+.5)*200/pts); x.lineTo(w,(i+1)*200/pts); } x.lineTo(0,200); x.closePath(); x.fill(); }
@@ -667,7 +671,7 @@ window.startDashboard=function(){
   }
   var SHORT={'Saudi Arabia':'KSA','United Arab Emirates':'UAE','United Kingdom':'UK','United States':'USA'};
   var CH3=['Bank branch','Bank app','Exchange house','MTO','Remittance app','Hundi','Carried cash','Cash via others','Other'];
-  var CURINFO={GBP:['f-gb','Pound sterling','United Kingdom'],MYR:['f-my','Malaysian ringgit','Malaysia'],AED:['f-ae','UAE dirham','United Arab Emirates'],SAR:['f-sa','Saudi riyal','Saudi Arabia'],USD:['f-us','US dollar','United States'],QAR:['f-qa','Qatari riyal','Qatar'],BHD:['f-bh','Bahraini dinar','Bahrain'],BDT:['f-bd','Bangladeshi taka','Bangladesh']};
+  var CURINFO={GBP:['f-gb','Pound sterling','United Kingdom'],MYR:['f-my','Malaysian ringgit','Malaysia'],AED:['f-ae','UAE dirham','United Arab Emirates'],SAR:['f-sa','Saudi riyal','Saudi Arabia'],USD:['f-us','US dollar','United States'],QAR:['f-qa','Qatari riyal','Qatar'],OMR:['f-om','Omani rial','Oman'],BHD:['f-bh','Bahraini dinar','Bahrain'],BDT:['f-bd','Bangladeshi taka','Bangladesh']};
   var has3D=(function(){ try{ var c=document.createElement('canvas'); return !!(c.getContext('webgl')||c.getContext('experimental-webgl')); }catch(e){ return false; } })();
   var mode3D=has3D, mapChart=null, charts=[], DATA=null, R=null, state={country:'all',en:'all',cur:'USD',sex:'all',rcur:null}, range={s:null,q:null};
 
@@ -867,14 +871,14 @@ window.startDashboard=function(){
     var t=state.cur, fx=function(v){ return (+v).toLocaleString('en-US',{maximumFractionDigits:v>=100?2:4}); };
     var card=function(c,eq,also){ var i=CURINFO[c]; return '<div class="rate"><div class="top"><span class="flag '+i[0]+'"></span>'+c+' <small>'+i[1]+'</small></div>'+eq+'<div class="also">'+also+'</div></div>'; };
     var html=card('USD','<div class="eq">1 USD = <input type="number" id="fx-BDT" data-k="BDT" min="0" step="any" inputmode="decimal" value="'+(+R.BDT.toFixed(4))+'" aria-label="BDT per 1 USD"> BDT</div>','Bangladesh');
-    ['GBP','MYR','AED','SAR','QAR','BHD'].filter(function(c){ return R[c]>0; }).forEach(function(c){ var usd=1/R[c], bdt=R.BDT/R[c], v=t==='BDT'?bdt:usd;
+    ['GBP','MYR','AED','SAR','QAR','OMR','BHD'].filter(function(c){ return R[c]>0; }).forEach(function(c){ var usd=1/R[c], bdt=R.BDT/R[c], v=t==='BDT'?bdt:usd;
       html+=card(c,'<div class="eq">1 '+c+' = <input type="number" id="fx-'+c+'" data-k="'+c+'" min="0" step="any" inputmode="decimal" value="'+(+v.toFixed(4))+'" aria-label="'+t+' per 1 '+c+'"> '+t+'</div>','= '+fx(usd)+' USD · '+fx(bdt)+' BDT · '+CURINFO[c][2]); });
     $('rates').innerHTML=html; $('fx-note').hidden=!custom(); $('fx-dirty').hidden=true;
   }
   $('rates').addEventListener('input',function(){ $('fx-dirty').hidden=false; $('fx-saved').hidden=true; });
   $('fx-save').addEventListener('click',function(){
     var bdt=parseFloat($('fx-BDT').value), next={USD:1,BDT:bdt>0?bdt:R.BDT};
-    ['GBP','MYR','AED','SAR','QAR','BHD'].filter(function(c){ return $('fx-'+c); }).forEach(function(c){ var x=parseFloat($('fx-'+c).value); next[c]=x>0?(state.cur==='BDT'?next.BDT/x:1/x):R[c]; });
+    ['GBP','MYR','AED','SAR','QAR','OMR','BHD'].filter(function(c){ return $('fx-'+c); }).forEach(function(c){ var x=parseFloat($('fx-'+c).value); next[c]=x>0?(state.cur==='BDT'?next.BDT/x:1/x):R[c]; });
     R=next; var kept=true; try{ localStorage.setItem('rs-rates',JSON.stringify(R)); }catch(err){ kept=false; }
     draw(); $('fx-saved').textContent=kept?'Saved':'Applied'; $('fx-saved').hidden=false; setTimeout(function(){ $('fx-saved').hidden=true; },2500); });
   $('fx-reset').addEventListener('click',function(){ R=JSON.parse(JSON.stringify(DATA.rates_per_usd)); try{ localStorage.removeItem('rs-rates'); }catch(err){} draw(); });
@@ -978,10 +982,10 @@ window.startDashboard=function(){
       var a=cur===null?[]:rt[i][cur], code=cur===null?'':DATA.currencies[cur];
       return {name:c[1],s:stat(d6[i]),p:stat(ps[i]),r:stat(pr[i]),f:stat(fee[i]),code:code,rate:a.length>=DATA.min_n?mean(a):null,used:code?R.BDT/R[code]:null}; });
     moneyBars('c-last',last.map(function(x){return [x.name,x.s.avg,x.s.med];}),BEN);
-    $('th-last-a').textContent='Average sent ('+state.cur+')'; $('th-last-m').textContent='Median sent ('+state.cur+')'; $('th-last-s2').textContent='Average sent ('+state.cur+')'; $('th-last-r').textContent='Average received ('+state.cur+')';
+    $('th-last-a').textContent='Average sent ('+state.cur+')'; $('th-last-m').textContent='Median sent ('+state.cur+')'; $('th-last-s2').textContent='Average sent ('+state.cur+')'; $('th-last-r').textContent='Average received ('+state.cur+')'; $('th-last-ms').textContent='Median sent ('+state.cur+')'; $('th-last-mr').textContent='Median received ('+state.cur+')';
     var cty=function(x){ return '<td><span class="flag '+((FL[x.name]||{}).css||'')+'" style="vertical-align:-3px;margin-right:8px"></span>'+esc(x.name)+'</td>'; };
     $('t-last').tBodies[0].innerHTML=last.map(function(x,i){ return '<tr'+onRow(i)+'>'+cty(x)+'<td class="num">'+x.s.n+'</td><td class="num">'+money(x.s.avg)+'</td><td class="num">'+money(x.s.med)+'</td><td class="num">'+pc(x.f.avg)+'</td></tr>'; }).join('');
-    $('t-last2').tBodies[0].innerHTML=last.map(function(x,i){ return '<tr'+onRow(i)+'>'+cty(x)+'<td class="num">'+x.r.n+'</td><td class="num">'+money(x.p.avg)+'</td><td class="num">'+money(x.r.avg)+'</td><td class="num">'+(x.p.avg&&x.r.avg!==null?(Math.abs(x.r.avg/x.p.avg-1)<.0005?'0%':(x.r.avg>x.p.avg?'+':'')+pc((x.r.avg/x.p.avg-1)*100)):'–')+'</td><td class="num">'+(x.rate===null?'–':num(x.rate,2)+' <small style="color:var(--muted)">BDT/'+x.code+'</small>')+'</td><td class="num">'+(x.used===null?'–':num(x.used,2))+'</td></tr>'; }).join('');
+    $('t-last2').tBodies[0].innerHTML=last.map(function(x,i){ return '<tr'+onRow(i)+'>'+cty(x)+'<td class="num">'+x.r.n+'</td><td class="num">'+money(x.p.avg)+'</td><td class="num">'+money(x.r.avg)+'</td><td class="num">'+money(x.p.med)+'</td><td class="num">'+money(x.r.med)+'</td><td class="num">'+(x.p.avg&&x.r.avg!==null?(Math.abs(x.r.avg/x.p.avg-1)<.0005?'0%':(x.r.avg>x.p.avg?'+':'')+pc((x.r.avg/x.p.avg-1)*100)):'–')+'</td><td class="num">'+(x.rate===null?'–':num(x.rate,2)+' <small style="color:var(--muted)">BDT/'+x.code+'</small>')+'</td><td class="num">'+(x.used===null?'–':num(x.used,2))+'</td></tr>'; }).join('');
     /* income by country */
     var inc=by('B9').map(function(a,i){ return {name:C[i][1],s:stat(a)}; });
     moneyBars('c-inc-c',inc.map(function(x){return [x.name,x.s.avg,x.s.med];}),NON);
@@ -1025,7 +1029,7 @@ window.startDashboard=function(){
     var sx=sfx(), C=DATA.countries, sel=state.country;
     var n=function(o){ return o?Math.round(o.p*o.n/100):0; };
     var row=function(code,name,flag,v,bold){ if(!v) return ''; var k=v.kpi;
-      return '<tr class="gl'+(code===sel?' on':'')+'" data-c="'+code+'" tabindex="0"'+(bold?' style="font-weight:700"':'')+'><td>'+(flag?'<span class="flag '+flag+'" style="vertical-align:-3px;margin-right:8px"></span>':'')+esc(name)+'</td><td class="num">'+k.sent12.n+'</td><td class="num">'+pc(k.sent12.p)+'</td><td class="num">'+pc(k.formal.p)+'</td><td class="num">'+pc(k.hundi.p)+'</td><td class="num">'+(k.only_hundi?n(k.only_hundi):'–')+'</td><td class="num">'+pc(k.carry.p)+'</td><td class="num">'+pc(k.aware.p)+'</td></tr>'; };
+      return '<tr class="gl'+(code===sel?' on':'')+'" data-c="'+code+'" tabindex="0"'+(bold?' style="font-weight:700"':'')+'><td>'+(flag?'<span class="flag '+flag+'" style="vertical-align:-3px;margin-right:8px"></span>':'')+esc(name)+'</td><td class="num">'+k.sent12.n+'</td><td class="num">'+pc(k.sent12.p)+'</td><td class="num">'+pc(k.formal.p)+'</td><td class="num">'+pc(k.hundi.p)+'</td><td class="num">'+(k.only_hundi?'<b>'+pc(k.only_hundi.p)+'</b> <span class="muted">(</span><b>'+n(k.only_hundi)+'</b><span class="muted">)</span>':'–')+'</td><td class="num">'+pc(k.carry.p)+'</td><td class="num">'+pc(k.aware.p)+'</td></tr>'; };
     $('t-glance').tBodies[0].innerHTML=C.map(function(c){ return row(c[0],c[1],(FL[c[1]]||{}).css,DATA.views[c[0]+sx]); }).join('')+row('all','All countries','',DATA.views['all'+sx],true);
   }
   $('t-glance').addEventListener('click',function(e){ var tr=e.target.closest('tr.gl'); if(tr) setCountry(tr.getAttribute('data-c')); });
@@ -1092,7 +1096,7 @@ window.startDashboard=function(){
       tile('Median income last month',money(inc.v),inc.n+' answers')+
       tile('Used a formal channel',pc(k.formal.p),'of '+k.formal.n+' senders')+
       tile('Used hundi',pc(k.hundi.p),'of '+k.hundi.n+' senders')+
-      tile('Used only hundi',k.only_hundi?Math.round(k.only_hundi.p*k.only_hundi.n/100):'–','senders, no other channel · '+(k.only_hundi?pc(k.only_hundi.p):'–'))+
+      tile('Used only hundi',k.only_hundi?pc(k.only_hundi.p):'–',k.only_hundi?'<b class="strong">'+Math.round(k.only_hundi.p*k.only_hundi.n/100)+'</b> senders, no other channel':'senders, no other channel')+
       tile('Cash carried or sent by hand',pc(k.carry.p),'of '+k.carry.n+' senders')+
       tile('Median sender fee',pc(fee.v),'of amount sent · '+fee.n+' answers')+
       tile('Aware of 2.5% incentive',pc(k.aware.p),'of '+k.aware.n+' respondents');
