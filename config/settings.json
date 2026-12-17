@@ -325,6 +325,62 @@
         ]
       ],
       "country": 101
+    },
+    {
+      "name": "Team Qatar",
+      "members": [
+        [
+          43,
+          "Abdullah Al Murad"
+        ],
+        [
+          44,
+          "Risala KM"
+        ],
+        [
+          45,
+          "Sahadat Ahmed Nafis"
+        ],
+        [
+          46,
+          "Naima Irin"
+        ],
+        [
+          47,
+          "Shajel Shah Qureshi_Qatar"
+        ]
+      ],
+      "country": 106
+    },
+    {
+      "name": "Team Oman",
+      "members": [
+        [
+          48,
+          "Mohammad Mustaqim"
+        ],
+        [
+          49,
+          "Ehan Chowdhury"
+        ],
+        [
+          50,
+          "Farees Hassan"
+        ],
+        [
+          51,
+          "Mohammad Ferdous Hassan"
+        ],
+        [
+          52,
+          "Tahrima Khondoker"
+        ],
+        [
+          53,
+          "Mesbah Shaheed"
+        ]
+      ],
+      "country": 107
     }
   ],
   "extra_countries_note": "Used only if the dictionary does not list these codes yet. If your CSPro dictionary gives Qatar or Oman different codes, the dictionary wins and these are ignored for those names.",
